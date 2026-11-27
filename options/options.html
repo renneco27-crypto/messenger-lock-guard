@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messenger Lock &amp; Intruder Guard — Dashboard</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="../icons/icon-48.png" alt="Messenger Lock icon" class="brand-icon">
+        <div>
+          <h1>Messenger Lock &amp; Intruder Guard</h1>
+          <p class="tagline">Lockscreen protection &amp; local access monitoring for Messenger</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="lockAllBtn" class="btn-primary">Lock Messenger Now</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="log" role="tab" aria-selected="true">Access &amp; Intruder Log</button>
+      <button class="tab" data-tab="settings" role="tab" aria-selected="false">Password &amp; Camera Settings</button>
+    </nav>
+
+    <main>
+      <!-- ACCESS LOG TAB -->
+      <section id="panel-log" class="panel active">
+        <div class="toolbar">
+          <div class="filters">
+            <button class="chip active" data-filter="ALL">All</button>
+            <button class="chip" data-filter="FAILED_ATTEMPT">Wrong Passwords</button>
+            <button class="chip" data-filter="OPENED">Opened</button>
+            <button class="chip" data-filter="UNLOCKED">Unlocked</button>
+          </div>
+          <div class="toolbar-actions">
+            <button id="refreshBtn" class="btn-ghost">Refresh</button>
+            <button id="exportBtn" class="btn-ghost">Export JSON</button>
+            <button id="clearLogBtn" class="btn-danger-ghost">Clear Log</button>
+          </div>
+        </div>
+
+        <div id="logGrid" class="log-grid">
+          <p class="empty-state">No access events recorded yet.</p>
+        </div>
+      </section>
+
+      <!-- SETTINGS TAB -->
+      <section id="panel-settings" class="panel">
+        <div class="settings-grid">
+          <!-- Password Card -->
+          <div class="card">
+            <h2 id="passwordHeading">Set Lockscreen Password</h2>
+            <p class="help-text">
+              For security, browsers cannot read your Windows/macOS OS password directly.
+              Set your lockscreen password here — it is hashed locally with PBKDF2-SHA256 and never leaves your device.
+            </p>
+            <form id="passwordForm" class="form" autocomplete="off">
+              <div class="field" id="currentPasswordGroup" hidden>
+                <label for="currentPassword">Current Password</label>
+                <input type="password" id="currentPassword" placeholder="Enter current password">
+              </div>
+              <div class="field">
+                <label for="newPassword">Lockscreen Password</label>
+                <input type="password" id="newPassword" placeholder="Minimum 4 characters" required>
+              </div>
+              <div class="field">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" placeholder="Re-enter password" required>
+              </div>
+              <button type="submit" class="btn-primary">Save Lockscreen Password</button>
+              <div id="passwordMsg" class="status-msg" role="status"></div>
+            </form>
+          </div>
+
+          <!-- Webcam & Alerts Card -->
+          <div class="card">
+            <h2>See Who Opens Messenger (Webcam Snapshots)</h2>
+            <p class="help-text">
+              When enabled, the extension silently captures a single webcam photo whenever Messenger is opened while locked or a wrong password is entered. All photos stay 100% local in your browser.
+            </p>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Enable Webcam Snapshots</div>
+                <div class="setting-desc">Requires granting camera permission once below.</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="cameraEnabledToggle">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="field">
+              <label for="captureModeSelect">When to capture a photo</label>
+              <select id="captureModeSelect">
+                <option value="all">Every time Messenger is opened while locked + wrong passwords</option>
+                <option value="failed_only">Only on wrong password attempts</option>
+              </select>
+            </div>
+
+            <div class="camera-test-box">
+              <button type="button" id="testCameraBtn" class="btn-secondary">
+                Grant Camera Permission &amp; Test Snapshot
+              </button>
+              <div id="cameraMsg" class="status-msg" role="status"></div>
+              <img id="cameraPreview" class="camera-preview" alt="Test webcam snapshot" hidden>
+            </div>
+          </div>
+
+          <!-- Auto-Lock & Notifications Card -->
+          <div class="card">
+            <h2>Auto-Lock &amp; Alerts</h2>
+            <div class="field">
+              <label for="autoLockSelect">Auto-lock after unlocking</label>
+              <select id="autoLockSelect">
+                <option value="-1">Lock every time a new Messenger tab opens / reloads</option>
+                <option value="1">After 1 minute</option>
+                <option value="5">After 5 minutes</option>
+                <option value="15">After 15 minutes</option>
+                <option value="30">After 30 minutes</option>
+                <option value="0">Stay unlocked until browser closes or manual lock</option>
+              </select>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Desktop Alert on Wrong Password</div>
+                <div class="setting-desc">Show a browser notification when someone fails the password.</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="notifyFailedToggle">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="info-box">
+              <strong>Protected URLs:</strong>
+              <code>messenger.com/*</code>, <code>www.messenger.com/*</code>, <code>facebook.com/messages/*</code>
+              <br>
+              <strong>Quick Lock Shortcut:</strong> <code>Ctrl + Shift + L</code> (Mac: <code>Cmd + Shift + L</code>)
+            </div>
+            <div id="settingsMsg" class="status-msg" role="status"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="photoDialog" class="photo-dialog">
+    <div class="dialog-content">
+      <div class="dialog-head">
+        <span id="dialogCaption">Captured Snapshot</span>
+        <button id="closeDialogBtn" class="btn-ghost">Close</button>
+      </div>
+      <img id="dialogImg" alt="Full captured snapshot">
+    </div>
+  </dialog>
+
+  <script src="options.js"></script>
+</body>
+</html>

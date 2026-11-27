@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "Messenger Lock & Intruder Guard",
+  "version": "1.0.0",
+  "description": "Lock Facebook Messenger behind your lockscreen password and log who opens it with timestamps and optional webcam snapshots.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Messenger Lock & Intruder Guard",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "options_page": "options/options.html",
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "tabs",
+    "offscreen",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://www.messenger.com/*",
+    "https://messenger.com/*",
+    "https://www.facebook.com/messages/*",
+    "https://m.facebook.com/messages/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.messenger.com/*",
+        "https://messenger.com/*",
+        "https://www.facebook.com/*",
+        "https://m.facebook.com/*"
+      ],
+      "js": [
+        "content/lock.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "commands": {
+    "lock-messenger": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+L",
+        "mac": "Command+Shift+L"
+      },
+      "description": "Immediately lock all open Messenger tabs"
+    }
+  }
+}

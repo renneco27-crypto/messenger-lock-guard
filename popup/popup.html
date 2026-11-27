@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messenger Lock &amp; Intruder Guard</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <img src="../icons/icon-48.png" alt="Messenger Lock icon" class="brand-icon">
+        <div>
+          <h1>Messenger Guard</h1>
+          <span class="status-pill" id="statusPill">Checking...</span>
+        </div>
+      </div>
+      <button id="lockNowBtn" class="btn-lock" title="Lock all open Messenger tabs (Ctrl+Shift+L)">
+        Lock Now
+      </button>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-value" id="totalOpens">0</span>
+        <span class="stat-label">Opens Logged</span>
+      </div>
+      <div class="stat-card danger">
+        <span class="stat-value" id="failedCount">0</span>
+        <span class="stat-label">Wrong Passwords</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="cameraStatus">Off</span>
+        <span class="stat-label">Webcam Snap</span>
+      </div>
+    </section>
+
+    <section class="recent-section">
+      <div class="section-head">
+        <h2>Recent Activity</h2>
+        <button id="openDashboardBtn" class="link-btn">View All &amp; Photos</button>
+      </div>
+      <div id="recentList" class="recent-list">
+        <p class="empty-state">No Messenger activity recorded yet.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <button id="openSettingsBtn" class="btn-secondary">Password &amp; Camera Settings</button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
