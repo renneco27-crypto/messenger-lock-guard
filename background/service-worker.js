@@ -167,10 +167,10 @@ async function appendAccessLog({ eventType, url, title, note = '', shouldTryCame
       await chrome.notifications.create(`intruder-${entry.id}`, {
         type: 'basic',
         iconUrl: chrome.runtime.getURL('icons/icon-128.png'),
-        title: 'Messenger Lock: Wrong Password Attempt',
+        title: 'Focus Lock: Wrong Password Attempt',
         message: photo
-          ? 'Someone entered the wrong password on Messenger. A snapshot was captured.'
-          : 'Someone entered the wrong password on Messenger. Check the Access Log.'
+          ? 'Someone entered the wrong password on a protected page. A snapshot was captured.'
+          : 'Someone entered the wrong password on a protected page. Check the Access Log.'
       });
     } catch (err) {
       console.error('Notification failed:', err);
